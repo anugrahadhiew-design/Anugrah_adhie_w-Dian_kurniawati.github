@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentine 💖</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    text-align: center;
+    background: linear-gradient(135deg, #ff758c, #ff7eb3);
+    color: white;
+    overflow: hidden;
+}
+
+.container {
+    margin-top: 50px;
+}
+
+img {
+    width: 250px;
+    border-radius: 20px;
+    box-shadow: 0 0 20px white;
+}
+
+button {
+    padding: 12px 25px;
+    font-size: 18px;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    margin: 10px;
+    transition: 0.3s;
+}
+
+.yes {
+    background: white;
+    color: #ff4d6d;
+}
+
+.no {
+    background: black;
+    color: white;
+    position: relative;
+}
+
+#result {
+    margin-top: 30px;
+    font-size: 28px;
+}
+
+.heart {
+    position: absolute;
+    font-size: 24px;
+    animation: fall 3s linear forwards;
+}
+
+@keyframes fall {
+    0% { transform: translateY(-100px); opacity: 1; }
+    100% { transform: translateY(100vh); opacity: 0; }
+}
+</style>
+</head>
+<body>
+
+<audio autoplay loop>
+    <source src="musik.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container">
+    <h1>Maukah Kamu Jadi Valentine-ku? ❤️</h1>
+
+    <img src="https://via.placeholder.com/250" alt="Foto Kita">
+
+    <div>
+        <button class="yes" onclick="accepted()">Terima 💖</button>
+        <button class="no" onmouseover="moveButton(this)">Tidak 😢</button>
+    </div>
+
+    <div id="result"></div>
+</div>
+
+<script>
+function accepted() {
+    document.getElementById("result").innerHTML =
+        "YEEAAAY ❤️ Sekarang kamu resmi jadi Valentine-ku 💕";
+
+    for (let i = 0; i < 30; i++) {
+        let heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerHTML = "❤️";
+        heart.style.left = Math.random() * window.innerWidth + "px";
+        heart.style.top = "0px";
+        document.body.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 3000);
+    }
+}
+
+function moveButton(button) {
+    let x = Math.random() * 300 - 150;
+    let y = Math.random() * 300 - 150;
+    button.style.transform = `translate(${x}px, ${y}px)`;
+}
+</script>
+
+</body>
+</html>
